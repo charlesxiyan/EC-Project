@@ -4,6 +4,26 @@ Chart-image models for five-minute US equity bars, and the data pipeline that fe
 Code and documentation only: data, prepared samples, run artifacts and model weights stay
 local and are ignored by git.
 
+## Where each part of the report lives
+
+Code for the report *CNNs and Vision-Language Models for Low-latency Trading*. Steps are the MindFlow
+notebooks (`MindFlow/Step<step>_*.ipynb`); their summary results are in `MindFlow/results/`.
+
+| Report | Code | Results |
+|---|---|---|
+| Data and profiling; Appendix D (data validation) | `DataDownload/`, `DataCheck/`, `PriceAdjustment/`, `Pipeline/`, [DATA_PIPELINE.md](DATA_PIPELINE.md) | acceptance numbers in `DataCheck/README.md` |
+| Image-based network: from the JKX chart to the final picture | Steps 1a, 2a, 3a (JKX daily and five-minute baselines), 4a (information added to the picture), 6a (multi-day realized volatility), 6b (hybrid CNN), 6d (pure-image CNN, `pure_all`) | `step1a_*` to `step6d_*` |
+| Appendix A (the 43 hand-crafted features) | `MindFlow/code/chartcnn/baselines.py` (`hand_features`, `market_features`), `MindFlow/code/regime.py` (multi-day realized volatility) | |
+| Image compactness | Step 6f | `step6f_compact_images` |
+| Regularization; Appendix E | Step 6g | `step6g_regularization` |
+| Knowledge distillation; Appendix B | Steps 7b, 7b+ | `step7b_distillation`, `step7b_plus_pure_distillation` |
+| Deployment latency; Appendix C | Step 7d | `step7d_inference_latency` |
+| Vision model prediction + VLM: LLaVA-OneVision; Appendix F | Steps 9a1, 9a1 LoRA | `step9a1_llava`, `step9a1_llava_lora` |
+| Vision model prediction + VLM: Qwen2.5-VL; Appendix G | Step 9a2 | outputs in `MindFlow/Step9a2_Qwen.ipynb` |
+
+The other MindFlow steps (1b, 2b, 3b, 4b, 5, 6c, 8a) are analyses from the same line of work that the
+report does not cover. [MindFlow/README.md](MindFlow/README.md) lists every step, its question and its models.
+
 ## Layout
 
 Data steps, in the order they run (each folder has a README with its commands):
