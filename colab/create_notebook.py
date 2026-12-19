@@ -68,7 +68,7 @@ LOCAL_PROJECT = LOCAL_CACHE / "project"
 LOCAL_PROJECT.mkdir()
 archive_candidates = [DRIVE_DEMO / "cnn78u_colab_bundle.zip",
                       DRIVE_DEMO / "colab/cnn78u_colab_bundle.zip",
-                      DRIVE_DEMO / "ImageTrading-CV-Project/colab/cnn78u_colab_bundle.zip"]
+                      DRIVE_DEMO / "ImageTrading-EC-Project/colab/cnn78u_colab_bundle.zip"]
 archive_source = next((p for p in archive_candidates if p.is_file()), None)
 if archive_source:
     archive = LOCAL_CACHE / "bundle.zip"
@@ -83,7 +83,7 @@ if archive_source:
                 raise ValueError("Unsafe archive member path")
         z.extractall(LOCAL_PROJECT)
 else:
-    candidates = [DRIVE_DEMO, DRIVE_DEMO / "cnn78u_colab_bundle", DRIVE_DEMO / "ImageTrading-CV-Project"]
+    candidates = [DRIVE_DEMO, DRIVE_DEMO / "cnn78u_colab_bundle", DRIVE_DEMO / "ImageTrading-EC-Project"]
     source = next((p for p in candidates if (p / "us_pipeline/models.py").is_file()), None)
     if source is None:
         raise FileNotFoundError("Upload cnn78u_colab_bundle.zip next to this notebook")

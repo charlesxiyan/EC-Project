@@ -1,6 +1,6 @@
 # Data pipeline: universe, intraday bars and price adjustment
 
-Moved from the README of ImageTrading-CV-Project. Commands assume the repository root.
+Commands assume the repository root.
 
 ## Current intraday data standard
 
